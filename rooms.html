@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms &amp; Packages – 888 Resort and Spa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- Navigation -->
+<nav class="navbar solid" id="navbar">
+  <div class="nav-container">
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html"            class="nav-link">Home</a></li>
+      <li><a href="index.html#amenities"  class="nav-link">Amenities</a></li>
+      <li><a href="rooms.html"            class="nav-link">Rooms</a></li>
+      <li><a href="index.html#location"   class="nav-link">Location</a></li>
+      <li><a href="index.html#reviews"    class="nav-link">Reviews</a></li>
+      <li><a href="index.html#contact"    class="nav-link">Contact</a></li>
+      <li><a href="rooms.html"            class="nav-link nav-cta">Book Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Rooms Hero -->
+<div class="rooms-hero">
+  <div class="rooms-hero-bg">
+    <img src="888img/herobg.jpg" alt="888 Resort Rooms">
+  </div>
+  <div class="rooms-hero-content">
+      <img src="888img/888logo.png" alt="888 Resort Logo" width="200" height="200"
+           style="filter:drop-shadow(0 8px 32px rgba(0,0,0,.5));">
+  </div>
+</div>
+
+<!-- ═══ ROOMS ════════════════════════════════════════════ -->
+<section class="rooms-section">
+  <div data-reveal>
+    <span class="section-label">Choose Your Stay</span>
+    <h2 class="section-title">Luxurious <em>Accommodations</em></h2>
+  </div>
+
+  <div class="rooms-grid">
+    <!-- Deluxe Room -->
+    <div class="room-card" data-reveal>
+      <div class="room-card-img">
+        <div class="room-gallery">
+          <img src="888img/888br.jpg" alt="Deluxe Room - View 1">
+          <img src="888img/888br.jpg" alt="Deluxe Room - View 2">
+          <img src="888img/888br.jpg" alt="Deluxe Room - View 3">
+        </div>
+        <button class="gallery-nav prev" data-gallery="deluxe-gallery">❮</button>
+        <button class="gallery-nav next" data-gallery="deluxe-gallery">❯</button>
+        <div class="gallery-dots" id="deluxe-dots"></div>
+      </div>
+      <div class="room-card-body">
+        <h3>Deluxe Room</h3>
+        <p>Perfect for solo travelers or couples seeking comfort and elegance with a private retreat.</p>
+        <ul class="room-features">
+          <li>Up to 5 guests</li>
+          <li>2 Double beds &amp; 1 Sofa bed</li>
+          <li>Private toilet &amp; bathroom</li>
+          <li>Air conditioning &amp; Smart TV</li>
+          <li>WiFi internet access</li>
+        </ul>
+        <div class="room-price">₱5,000 <span>/ night</span></div>
+        <a href="checkout.html?room=deluxe&price=5000" class="btn">Book This Room</a>
+      </div>
+    </div>
+
+    <!-- Premiere Room -->
+    <div class="room-card" data-reveal>
+      <div class="room-card-img">
+        <div class="room-gallery">
+          <img src="888img/888br2.jpg" alt="Premiere Room - View 1">
+          <img src="888img/888br2.jpg" alt="Premiere Room - View 2">
+          <img src="888img/888br2.jpg" alt="Premiere Room - View 3">
+        </div>
+        <button class="gallery-nav prev" data-gallery="premiere-gallery">❮</button>
+        <button class="gallery-nav next" data-gallery="premiere-gallery">❯</button>
+        <div class="gallery-dots" id="premiere-dots"></div>
+      </div>
+      <div class="room-card-body">
+        <h3>Premiere Room</h3>
+        <p>Spacious accommodations with premium amenities, ideal for extended family stays.</p>
+        <ul class="room-features">
+          <li>Up to 7 guests</li>
+          <li>3 Double beds &amp; 1 Sofa bed</li>
+          <li>Private toilet &amp; bathroom</li>
+          <li>Air conditioning &amp; Smart TV</li>
+          <li>WiFi internet access</li>
+        </ul>
+        <div class="room-price">₱8,000 <span>/ night</span></div>
+        <a href="checkout.html?room=premiere&price=8000" class="btn">Book This Room</a>
+      </div>
+    </div>
+
+    <!-- Superior Room -->
+    <div class="room-card" data-reveal>
+      <div class="room-card-img">
+        <div class="room-gallery">
+          <img src="888img/888br3.jpg" alt="Superior Room - View 1">
+          <img src="888img/888br3.jpg" alt="Superior Room - View 2">
+          <img src="888img/888br3.jpg" alt="Superior Room - View 3">
+        </div>
+        <button class="gallery-nav prev" data-gallery="superior-gallery">❮</button>
+        <button class="gallery-nav next" data-gallery="superior-gallery">❯</button>
+        <div class="gallery-dots" id="superior-dots"></div>
+      </div>
+      <div class="room-card-body">
+        <h3>Superior Room</h3>
+        <p>The ultimate in luxury — unparalleled space and elegance for large groups and events.</p>
+        <ul class="room-features">
+          <li>Up to 12 guests</li>
+          <li>6 Double beds</li>
+          <li>1 toilet &amp; 2 bathrooms</li>
+          <li>Air conditioning, Smart TV &amp; Mini Fridge</li>
+          <li>WiFi internet access</li>
+        </ul>
+        <div class="room-price">₱12,000 <span>/ night</span></div>
+        <a href="checkout.html?room=superior&price=12000" class="btn">Book This Room</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═════════════════════════════════════════ -->
+<section class="packages-section">
+  <div class="packages-inner">
+    <div data-reveal>
+      <span class="section-label" style="color:var(--gold-lt);">Special Offers</span>
+      <h2 class="section-title light">Packages &amp; <em>Deals</em></h2>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Bundle A: 1 Deluxe + 1 Superior -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Cheapest</div>
+        <h3>Bundle A</h3>
+        <p>Perfect for up to 16 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>1 Deluxe room</li>
+            <li>1 Superior room</li>
+          </ul>
+        </div>
+        <div class="package-prices">
+          <span class="pkg-original">₱17,000</span>
+          <span class="pkg-price">₱12,000</span>
+          <span class="pkg-save">Save ₱5,000</span>
+        </div>
+        <a href="checkout.html?room=superior&price=12000&pkg=bundleA" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+
+      <!-- Bundle B: 2 Superior rooms -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Popular</div>
+        <h3>Bundle B</h3>
+        <p>Perfect for up to 24 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>2 Superior rooms</li>
+          </ul>
+        </div>
+        <br>
+        <div class="package-prices">
+          <span class="pkg-original">₱24,000</span>
+          <span class="pkg-price">₱20,000</span>
+          <span class="pkg-save">Save ₱4,000</span>
+        </div>
+        <a href="checkout.html?room=superior&price=20000&pkg=bundleB" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+
+      <!-- Bundle C: 1 Premiere + 2 Superior -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Best Value</div>
+        <h3>Bundle C</h3>
+        <p>Perfect for up to 28 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>1 Premiere room</li>
+            <li>2 Superior rooms</li>
+          </ul>
+        </div>
+        <div class="package-prices">
+          <span class="pkg-original">₱32,000</span>
+          <span class="pkg-price">₱25,000</span>
+          <span class="pkg-save">Save ₱7,000</span>
+        </div>
+        <a href="checkout.html?room=premiere&price=25000&pkg=bundleC" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+
+      <!-- Bundle D: 3 Superior rooms -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Ultimate</div>
+        <h3>Bundle D</h3>
+        <p>Perfect for up to 35 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>3 Superior rooms</li>
+          </ul>
+        </div>
+        <br>
+        <div class="package-prices">
+          <span class="pkg-original">₱36,000</span>
+          <span class="pkg-price">₱30,000</span>
+          <span class="pkg-save">Save ₱6,000</span>
+        </div>
+        <a href="checkout.html?room=superior&price=30000&pkg=bundleD" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Party</div>
+        <h3>4-Rooms Bundle</h3>
+        <p>Perfect for up to 40 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>1 Deluxe room</li>
+            <li>3 Superior rooms</li>
+            <li>Exclusive use of resort</li>
+          </ul>
+        </div>
+        <br>
+        <div class="package-prices">
+          <span class="pkg-original">₱41,000</span>
+          <span class="pkg-price">₱35,000</span>
+          <span class="pkg-save">Save ₱6,000</span>
+        </div>
+        <a href="checkout.html?room=superior&price=35000&pkg=bundle4rooms" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+
+      <!-- Occassions -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Occasions</div>
+        <h3>5-Rooms Bundle</h3>
+        <p>Perfect for up to 45 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>2 Deluxe rooms</li>
+            <li>3 Superior rooms</li>
+            <li>Executive use of resort</li>
+          </ul>
+        </div>
+        <br>
+        <div class="package-prices">
+          <span class="pkg-original">₱46,000</span>
+          <span class="pkg-price">₱40,000</span>
+          <span class="pkg-save">Save ₱6,000</span>
+        </div>
+        <a href="checkout.html?room=deluxe&price=40000&pkg=bundle5rooms" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+
+      <!-- Wellness & Spa -->
+      <div class="package-card" data-reveal>
+        <div class="package-badge">Business</div>
+        <h3>All-Rooms Bundle</h3>
+        <p>Perfect for 60 guests</p>
+        <div class="package-includes">
+          <h4>Package Includes</h4>
+          <ul>
+            <li>2 Deluxe rooms</li>
+            <li>2 Premier rooms</li>
+            <li>3 Superior rooms</li>
+            <li>Exclusive use of resort</li>
+          </ul>
+        </div>
+        <div class="package-prices">
+          <span class="pkg-original">₱62,000</span>
+          <span class="pkg-price">₱50,000</span>
+          <span class="pkg-save">Save ₱12,000</span>
+        </div>
+        <a href="checkout.html?room=deluxe&price=50000&pkg=bundleAllRooms" class="btn" style="width:100%;justify-content:center;">Book Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="foot-brand">888 Resort &amp; Spa</p>
+  <p>Brgy 239 Amuyong-Kaytitinga Rd, Alfonso, Cavite 4123</p>
+  <p style="margin-top:.5rem;">
+    <a href="tel:+639602685405">+63 960 268 5405</a> &nbsp;·&nbsp;
+    <a href="mailto:stay@888resortandspa.com">stay@888resortandspa.com</a>
+  </p>
+  <p style="margin-top:1rem;">&copy; 2026 888 Resort and Spa. All rights reserved.</p>
+</footer>
+
+<script>
+/* Navbar scroll */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 20) navbar.classList.add('scrolled');
+  else { navbar.classList.remove('scrolled'); }
+});
+
+/* Hamburger */
+const hamburger = document.getElementById('hamburger');
+const navMenu   = document.getElementById('navMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+});
+navMenu.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+  hamburger.classList.remove('active');
+  navMenu.classList.remove('active');
+}));
+
+/* Reveal */
+const revealEls = document.querySelectorAll('[data-reveal]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold:0.1, rootMargin:'0px 0px -50px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+/* Room Image Gallery - User Controlled */
+function initGalleries() {
+  const galleries = {
+    'deluxe-dots': '.room-card:nth-child(1) .room-gallery',
+    'premiere-dots': '.room-card:nth-child(2) .room-gallery',
+    'superior-dots': '.room-card:nth-child(3) .room-gallery'
+  };
+
+  Object.entries(galleries).forEach(([dotsId, gallerySelector]) => {
+    const dotsContainer = document.getElementById(dotsId);
+    const gallery = document.querySelector(gallerySelector);
+    
+    if (!gallery) return;
+    
+    const images = gallery.querySelectorAll('img');
+    const numImages = images.length;
+    let currentIndex = 0;
+    
+    // Create dots
+    for (let i = 0; i < numImages; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        gallery.scrollLeft = i * gallery.offsetWidth;
+        updateDots();
+      });
+      dotsContainer.appendChild(dot);
+    }
+    
+    // Update dots function
+    const updateDots = () => {
+      document.querySelectorAll(`#${dotsId} .gallery-dot`).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    };
+    
+    // Update dots on manual scroll (for mobile/touch)
+    let scrollTimeout;
+    gallery.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        currentIndex = Math.round(gallery.scrollLeft / gallery.offsetWidth);
+        updateDots();
+      }, 150);
+    });
+    
+    // Next/Previous button functionality
+    const nextBtn = gallery.parentElement.querySelector('.gallery-nav.next');
+    const prevBtn = gallery.parentElement.querySelector('.gallery-nav.prev');
+    
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % numImages;
+        gallery.scrollLeft = currentIndex * gallery.offsetWidth;
+        updateDots();
+      });
+    }
+    
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + numImages) % numImages;
+        gallery.scrollLeft = currentIndex * gallery.offsetWidth;
+        updateDots();
+      });
+    }
+  });
+}
+
+// Initialize galleries when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initGalleries);
+} else {
+  initGalleries();
+}
+
+/* Page transitions */
+const pt = document.getElementById('pageTransition');
+document.querySelectorAll('a[href]').forEach(a => {
+  const href = a.getAttribute('href');
+  if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel')) return;
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    pt.classList.add('out');
+    setTimeout(() => { window.location = href; }, 550);
+  });
+});
+window.addEventListener('pageshow', () => pt.classList.remove('out'));
+</script>
+</body>
+</html>

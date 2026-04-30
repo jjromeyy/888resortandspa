@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – 888 Resort and Spa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- Navigation -->
+<nav class="navbar solid" id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <img src="888img/888logo.png" alt="888 Resort and Spa Logo" style="height:40px;">
+    </div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html"           class="nav-link">Home</a></li>
+      <li><a href="index.html#amenities" class="nav-link">Amenities</a></li>
+      <li><a href="rooms.html"           class="nav-link">Rooms</a></li>
+      <li><a href="index.html#location"  class="nav-link">Location</a></li>
+      <li><a href="index.html#reviews"   class="nav-link">Reviews</a></li>
+      <li><a href="index.html#contact"   class="nav-link">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ CHECKOUT ════════════════════════════════════════ -->
+<div class="checkout-page">
+  <div class="checkout-inner">
+
+    <!-- ── LEFT: Form ── -->
+    <div>
+      <h1 class="checkout-title">Complete Your <em style="font-style:italic;color:var(--gold);">Reservation</em></h1>
+
+      <!-- Guest Info -->
+      <div class="form-panel">
+        <h3>Guest Information</h3>
+        <div class="form-grid-2">
+          <div class="checkout-field">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Juan">
+          </div>
+          <div class="checkout-field">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="dela Cruz">
+          </div>
+          <div class="checkout-field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="juan@example.com">
+          </div>
+          <div class="checkout-field">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX">
+          </div>
+          <div class="checkout-field">
+            <label>Check-in Date</label>
+            <input type="date" id="checkin">
+          </div>
+          <div class="checkout-field">
+            <label>Check-out Date</label>
+            <input type="date" id="checkout">
+          </div>
+          <div class="checkout-field" style="grid-column:span 2;">
+            <label>Number of Guests</label>
+            <select id="guests">
+              <option value="1">1 guest</option>
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+              <option value="7">7 guests</option>
+              <option value="8">8 guests</option>
+              <option value="9">9 guests</option>
+              <option value="10">10 guests</option>
+              <option value="11">11 guests</option>
+              <option value="12">12 guests</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Requests -->
+      <div class="form-panel">
+        <h3>Special Requests</h3>
+        <div class="checkout-field">
+          <label>Any special requests or notes (optional)</label>
+          <textarea id="requests" placeholder="e.g. early check-in, extra towels, dietary requirements…" style="min-height:90px;"></textarea>
+        </div>
+      </div>
+
+      <!-- Promo Code -->
+      <div class="form-panel">
+        <h3>Promo Code</h3>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Enter promo code" style="text-transform:uppercase;letter-spacing:.08em;">
+          <button class="btn" onclick="applyPromo()" style="white-space:nowrap;">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg"></p>
+        <p style="font-size:.75rem;color:var(--warm);margin-top:.5rem;">
+          Try: <strong>FIRST888</strong> (10% off) · <strong>SUMMER25</strong> (25% off) · <strong>LOYALTY10</strong> (₱500 off)
+        </p>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="form-panel">
+        <h3>Payment Method</h3>
+        <div class="payment-grid">
+          <!-- GCash -->
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payGcash" value="gcash" onchange="toggleCardFields()">
+            <label for="payGcash">
+              <span class="pay-icon-text gcash-color">G</span>
+              GCash
+            </label>
+          </div>
+          <!-- Maya -->
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payMaya" value="maya" onchange="toggleCardFields()">
+            <label for="payMaya">
+              <span class="pay-icon-text maya-color">M</span>
+              Maya
+            </label>
+          </div>
+          <!-- BPI / Bank Transfer -->
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payBank" value="bank" onchange="toggleCardFields()">
+            <label for="payBank">
+              <span class="pay-icon-text bpi-color">🏦</span>
+              Bank Transfer
+            </label>
+          </div>
+          <!-- Credit / Debit Card -->
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payCard" value="card" onchange="toggleCardFields()">
+            <label for="payCard">
+              💳 Credit / Debit Card
+            </label>
+          </div>
+        </div>
+
+        <!-- GCash Instructions (shown conditionally) -->
+        <div id="gcashInfo" style="display:none;" class="form-panel" style="margin-top:1rem;">
+          <p style="font-size:.88rem;color:var(--warm);line-height:1.7;">
+            Send payment to GCash number: <strong style="color:var(--deep);">+63 960 268 5405</strong> (888 Resort and Spa).<br>
+            Take a screenshot of your GCash receipt and email it to <strong>stay@888resortandspa.com</strong>.
+          </p>
+        </div>
+
+        <!-- Maya Instructions -->
+        <div id="mayaInfo" style="display:none;margin-top:1rem;padding:1rem;background:rgba(0,195,116,.06);border:1px solid rgba(0,195,116,.2);border-radius:3px;">
+          <p style="font-size:.88rem;color:var(--warm);line-height:1.7;">
+            Send payment via Maya to: <strong style="color:var(--deep);">+63 960 268 5405</strong> (888 Resort and Spa).<br>
+            Screenshot your Maya receipt and email to <strong>stay@888resortandspa.com</strong>.
+          </p>
+        </div>
+
+        <!-- Bank Transfer Instructions -->
+        <div id="bankInfo" style="display:none;margin-top:1rem;padding:1rem;background:rgba(204,0,0,.05);border:1px solid rgba(204,0,0,.15);border-radius:3px;">
+          <p style="font-size:.88rem;color:var(--warm);line-height:1.7;">
+            Bank: <strong>BPI</strong> · Account Name: <strong>888 Resort and Spa</strong> · Account No: <strong>XXXX-XXXX-XX</strong><br>
+            Email proof of transfer to <strong>stay@888resortandspa.com</strong> with your booking name.
+          </p>
+        </div>
+
+        <!-- Card Fields -->
+        <div class="card-fields" id="cardFields">
+          <div class="checkout-field full">
+            <label>Name on Card</label>
+            <input type="text" id="cardName" placeholder="Juan dela Cruz">
+          </div>
+          <div class="checkout-field full">
+            <label>Card Number</label>
+            <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" oninput="formatCard(this)">
+          </div>
+          <div class="checkout-field">
+            <label>Expiry Date</label>
+            <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)">
+          </div>
+          <div class="checkout-field">
+            <label>CVV</label>
+            <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms & Submit -->
+      <div class="form-panel">
+        <div class="terms-row">
+          <input type="checkbox" id="termsCheck">
+          <label for="termsCheck">
+            I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a> of 888 Resort and Spa. I understand that reservations are confirmed upon payment verification.
+          </label>
+        </div>
+        <button class="btn" style="width:100%;justify-content:center;padding:1rem 2rem;font-size:.9rem;" onclick="submitBooking()">
+          Confirm Reservation
+        </button>
+        <p id="bookingMsg" style="display:none;text-align:center;margin-top:1rem;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;"></p>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Order Summary ── -->
+    <div>
+      <div class="order-summary-panel" id="summaryPanel">
+        <h3>Booking Summary</h3>
+        <div id="summaryImagesContainer" style="display:grid; grid-template-columns:1fr; gap:0.75rem; margin-bottom:1.25rem;">
+          <img src="888img/888br.jpg" alt="Room" class="summary-img" id="summaryImg">
+        </div>
+
+        <div class="summary-line">
+          <span>Room Type</span>
+          <strong id="sumRoom">—</strong>
+        </div>
+        <div class="summary-line">
+          <span>Check-in</span>
+          <strong id="sumCheckin">—</strong>
+        </div>
+        <div class="summary-line">
+          <span>Check-out</span>
+          <strong id="sumCheckout">—</strong>
+        </div>
+        <div class="summary-line">
+          <span>Nights</span>
+          <strong id="sumNights">—</strong>
+        </div>
+        <div class="summary-line">
+          <span>Rate per Night</span>
+          <strong id="sumRate">—</strong>
+        </div>
+        <div class="summary-line" id="sumPromoRow" style="display:none;">
+          <span>Promo Discount</span>
+          <strong id="sumPromo" style="color:var(--gold-lt);">—</strong>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="sumTotal">₱—</span>
+        </div>
+
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08);">
+          <p style="font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.7;">
+            ✦ Free cancellation up to 48 hours before check-in<br>
+            ✦ Check-in: 2:00 PM · Check-out: 12:00 PM<br>
+            ✦ Direct booking — best rate guaranteed
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /checkout-inner -->
+</div>
+
+<footer>
+  <p class="foot-brand">888 Resort &amp; Spa</p>
+  <p>Brgy 239 Amuyong-Kaytitinga Rd, Alfonso, Cavite 4123</p>
+  <p style="margin-top:.5rem;">
+    <a href="tel:+639602685405">+63 960 268 5405</a> &nbsp;·&nbsp;
+    <a href="mailto:stay@888resortandspa.com">stay@888resortandspa.com</a>
+  </p>
+  <p style="margin-top:1rem;">&copy; 2026 888 Resort and Spa. All rights reserved.</p>
+</footer>
+
+<script>
+/* ── Navbar ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 20) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+const hamburger = document.getElementById('hamburger');
+const navMenu   = document.getElementById('navMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+});
+
+/* ── Page transition ─── */
+const pt = document.getElementById('pageTransition');
+document.querySelectorAll('a[href]').forEach(a => {
+  const href = a.getAttribute('href');
+  if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel')) return;
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    pt.classList.add('out');
+    setTimeout(() => window.location = href, 550);
+  });
+});
+window.addEventListener('pageshow', () => pt.classList.remove('out'));
+
+/* ── Parse URL params ─── */
+const params     = new URLSearchParams(window.location.search);
+const roomParam  = params.get('room')  || 'deluxe';
+const priceParam = parseInt(params.get('price')) || 5000;
+const pkgParam   = params.get('pkg')   || null;
+
+const roomNames = { 
+  deluxe: 'Deluxe Room', 
+  premiere: 'Premiere Room', 
+  superior: 'Superior Room' 
+};
+
+const roomImgs  = { 
+  deluxe: '888img/888br.jpg', 
+  premiere: '888img/888br2.jpg', 
+  superior: '888img/888br3.jpg' 
+};
+
+const packageNames = {
+  romantic: 'Romantic Getaway',
+  family: 'Family Fun',
+  business: 'Business Travel',
+  wellness: 'Wellness & Spa',
+  bundleA: 'Bundle A - 1 Deluxe + 1 Superior',
+  bundleB: 'Bundle B - 2 Superior Rooms',
+  bundleC: 'Bundle C - 1 Premiere + 2 Superior',
+  bundleD: 'Bundle D - 3 Superior Rooms',
+  bundle4rooms: '4-Rooms Bundle - 1 Deluxe + 3 Superior',
+  bundle5rooms: '5-Rooms Bundle - 2 Deluxe + 3 Superior',
+  bundleAllRooms: 'All-Rooms Bundle - 2 Deluxe + 2 Premiere + 3 Superior'
+};
+
+// Package room compositions
+const packageRooms = {
+  bundleA: ['deluxe', 'superior'],
+  bundleB: ['superior', 'superior'],
+  bundleC: ['premiere', 'superior', 'superior'],
+  bundleD: ['superior', 'superior', 'superior'],
+  bundle4rooms: ['deluxe', 'superior', 'superior', 'superior'],
+  bundle5rooms: ['deluxe', 'deluxe', 'superior', 'superior', 'superior'],
+  bundleAllRooms: ['deluxe', 'deluxe', 'premiere', 'premiere', 'superior', 'superior', 'superior']
+};
+
+document.getElementById('sumRoom').textContent = pkgParam
+  ? (packageNames[pkgParam] || 'Package')
+  : (roomNames[roomParam] || 'Deluxe Room');
+document.getElementById('sumRate').textContent = '₱' + priceParam.toLocaleString();
+
+// Display room images
+const imagesContainer = document.getElementById('summaryImagesContainer');
+if (pkgParam && packageRooms[pkgParam]) {
+  // For packages, show unique room images (no duplicates)
+  const rooms = packageRooms[pkgParam];
+  const uniqueRooms = [...new Set(rooms)]; // Remove duplicate room types
+  let gridColumns = '1fr';
+  if (uniqueRooms.length === 2) gridColumns = '1fr 1fr';
+  else if (uniqueRooms.length === 3) gridColumns = '1fr 1fr 1fr';
+  else if (uniqueRooms.length >= 4) gridColumns = '1fr 1fr'; // 2 columns for larger bundles
+  
+  imagesContainer.style.gridTemplateColumns = gridColumns;
+  imagesContainer.innerHTML = '';
+  
+  uniqueRooms.forEach(room => {
+    const img = document.createElement('img');
+    img.src = roomImgs[room] || roomImgs.deluxe;
+    img.alt = roomNames[room];
+    img.className = 'summary-img';
+    imagesContainer.appendChild(img);
+  });
+} else {
+  // For individual rooms, show single image
+  imagesContainer.style.gridTemplateColumns = '1fr';
+  imagesContainer.innerHTML = `<img src="${roomImgs[roomParam] || roomImgs.deluxe}" alt="${roomNames[roomParam] || 'Deluxe Room'}" class="summary-img">`;
+}
+
+/* Set min dates */
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('checkin').min  = today;
+document.getElementById('checkout').min = today;
+
+/* ── Update totals on date change ─── */
+let promoDiscount = 0; // flat ₱ discount
+let promoPercent  = 0; // percent discount
+
+function calcTotal() {
+  const ci = new Date(document.getElementById('checkin').value);
+  const co = new Date(document.getElementById('checkout').value);
+  if (isNaN(ci) || isNaN(co) || co <= ci) {
+    document.getElementById('sumNights').textContent  = '—';
+    document.getElementById('sumCheckin').textContent = '—';
+    document.getElementById('sumCheckout').textContent= '—';
+    document.getElementById('sumTotal').textContent   = '₱—';
+    return;
+  }
+  const nights = Math.round((co - ci) / 86400000);
+  const fmt = d => d.toLocaleDateString('en-PH', { month:'short', day:'numeric', year:'numeric' });
+  document.getElementById('sumNights').textContent   = nights + ' night' + (nights > 1 ? 's' : '');
+  document.getElementById('sumCheckin').textContent  = fmt(ci);
+  document.getElementById('sumCheckout').textContent = fmt(co);
+
+  let subtotal = priceParam * nights;
+  let discount = promoDiscount + Math.round(subtotal * promoPercent / 100);
+  let total    = Math.max(0, subtotal - discount);
+
+  if (discount > 0) {
+    document.getElementById('sumPromoRow').style.display = 'flex';
+    document.getElementById('sumPromo').textContent = '-₱' + discount.toLocaleString();
+  } else {
+    document.getElementById('sumPromoRow').style.display = 'none';
+  }
+  document.getElementById('sumTotal').textContent = '₱' + total.toLocaleString();
+}
+
+document.getElementById('checkin').addEventListener('change', () => {
+  const ci = document.getElementById('checkin').value;
+  document.getElementById('checkout').min = ci;
+  calcTotal();
+});
+document.getElementById('checkout').addEventListener('change', calcTotal);
+
+/* ── Promo codes ─── */
+const PROMOS = {
+  'FIRST888':  { type:'percent', value:10,  label:'10% off (First timer!)' },
+  'SUMMER25':  { type:'percent', value:25,  label:'25% off (Summer Special!)' },
+  'LOYALTY10': { type:'flat',    value:500, label:'₱500 off (Loyalty Reward)' },
+  'RESORT888': { type:'percent', value:15,  label:'15% off (Direct booking)' },
+};
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msgEl = document.getElementById('promoMsg');
+  promoDiscount = 0; promoPercent = 0;
+
+  if (!code) { msgEl.className = 'promo-msg error'; msgEl.textContent = 'Please enter a promo code.'; return; }
+  if (PROMOS[code]) {
+    const p = PROMOS[code];
+    if (p.type === 'percent') promoPercent  = p.value;
+    else                      promoDiscount = p.value;
+    msgEl.className = 'promo-msg success';
+    msgEl.textContent = '✓ Promo applied: ' + p.label;
+  } else {
+    msgEl.className = 'promo-msg error';
+    msgEl.textContent = '✗ Invalid promo code. Please try again.';
+  }
+  calcTotal();
+}
+
+document.getElementById('promoInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') applyPromo();
+});
+
+/* ── Payment toggle ─── */
+function toggleCardFields() {
+  const method = document.querySelector('input[name="payment"]:checked')?.value;
+  document.getElementById('cardFields').className = 'card-fields' + (method === 'card' ? ' active' : '');
+  document.getElementById('gcashInfo').style.display = method === 'gcash' ? 'block' : 'none';
+  document.getElementById('mayaInfo').style.display  = method === 'maya'  ? 'block' : 'none';
+  document.getElementById('bankInfo').style.display  = method === 'bank'  ? 'block' : 'none';
+}
+
+/* ── Card formatters ─── */
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+function formatExpiry(el) {
+  let v = el.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2,4);
+  el.value = v;
+}
+
+/* ── Booking submit ─── */
+function submitBooking() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName  = document.getElementById('lastName').value.trim();
+  const email     = document.getElementById('email').value.trim();
+  const phone     = document.getElementById('phone').value.trim();
+  const checkin   = document.getElementById('checkin').value;
+  const checkout  = document.getElementById('checkout').value;
+  const method    = document.querySelector('input[name="payment"]:checked');
+  const terms     = document.getElementById('termsCheck').checked;
+
+  if (!firstName || !lastName || !email || !phone) {
+    alert('Please fill in all guest information fields.'); return;
+  }
+  if (!checkin || !checkout) {
+    alert('Please select your check-in and check-out dates.'); return;
+  }
+  if (new Date(checkout) <= new Date(checkin)) {
+    alert('Check-out date must be after check-in date.'); return;
+  }
+  if (!method) {
+    alert('Please select a payment method.'); return;
+  }
+  if (method.value === 'card') {
+    const cn = document.getElementById('cardName').value.trim();
+    const cc = document.getElementById('cardNumber').value.replace(/\s/g,'');
+    const ce = document.getElementById('cardExpiry').value.trim();
+    const cv = document.getElementById('cardCvv').value.trim();
+    if (!cn || cc.length < 15 || !ce || !cv) {
+      alert('Please fill in all card details.'); return;
+    }
+  }
+  if (!terms) {
+    alert('Please agree to the Terms & Conditions before confirming.'); return;
+  }
+
+  const msg = document.getElementById('bookingMsg');
+  msg.style.display = 'block';
+  msg.innerHTML = `✦ Thank you, <strong>${firstName}</strong>! Your reservation is being processed. A confirmation will be sent to <strong>${email}</strong>.`;
+}
+
+/* Initial calc if params exist */
+calcTotal();
+</script>
+</body>
+</html>
